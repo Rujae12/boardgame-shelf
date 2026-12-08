@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>루재 보드게임 · 온라인 책장</title>
-  <link rel="preconnect" href="https://wsrv.nl" crossorigin />
+  <title>내 방 책장 보드게임 컬렉션 · 웹 브로셔</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-dynamic-subset.min.css" />
   <style>
     :root {
       --room-bg: #F9F5EC; --room-grad-top: #FBF8F1; --room-grad-bottom: #F2EBE0;
@@ -222,7 +221,7 @@
     }
     .bookshelf-interior { flex: 1; min-width: 0; background: var(--walnut-back); }
     .shelf-tier {
-      position: relative;
+      position: relative; contain: layout style;
       background: linear-gradient(180deg, #190F0A 0%, var(--walnut-back) 35%, #170D08 100%);
     }
     .shelf-tier::before {
@@ -268,11 +267,10 @@
       background: var(--card-bg); border: 1px solid rgba(255, 249, 238, 0.94); border-bottom: none; border-radius: 10px 10px 3px 3px;
       overflow: hidden; display: block; cursor: pointer; box-shadow: var(--shadow-card);
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-      transform: translateZ(0);
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .game-card:hover, .game-card.is-touch-preview {
-      transform: translate3d(0, -6px, 0); border-color: rgba(212, 167, 92, 0.96); box-shadow: var(--shadow-card-hover); z-index: 4; outline: none;
+      transform: translateY(-6px); border-color: rgba(212, 167, 92, 0.96); box-shadow: var(--shadow-card-hover); z-index: 4; outline: none;
     }
     .game-card:focus-visible { outline: 2px solid var(--brass-mid); outline-offset: 2px; }
     .card-thumb-wrap, .card-thumb-slot { position: relative; width: 100%; height: 100%; overflow: hidden; }
@@ -320,12 +318,11 @@
       box-shadow: 2px 2px 6px rgba(10, 5, 2, 0.42);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7px 3px 8px;
       cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden;
-      transform: translateZ(0);
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .game-spine::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--spine-accent, var(--accent-terracotta)); z-index: 2; }
     .game-spine:hover, .game-spine.is-touch-preview {
-      transform: translate3d(0, -10px, 0); border-color: rgba(212, 167, 92, 0.96);
+      transform: translateY(-10px); border-color: rgba(212, 167, 92, 0.96);
       box-shadow: 0 12px 20px rgba(10, 5, 2, 0.72); z-index: 4; outline: none;
     }
     .game-spine:focus-visible { outline: 2px solid var(--brass-mid); outline-offset: 2px; }
@@ -1001,7 +998,7 @@
         ["모든 플레이어가 동시에 입찰 카드를 내므로 최대 8인이 모여도 대기 시간(다운타임)이 거의 없음", "내가 낸 높은 입찰 카드가 다른 사람 손으로 넘어가는 순환 구조 덕분에 재치 있는 심리전이 발생함", "와인 병 일러스트와 테마 분위기가 세련되어 홈파티나 입문자 모임에서 호감도가 매우 높음"],
         ["게임 후반으로 갈수록 셀러 순서 제약이 빡빡해져 원하는 와인이 안 나오면 점수가 막힐 수 있음", "경매 심리전이 핵심이므로 2인보다는 4~6인 이상일 때 훨씬 흥미진진함"]
       ],
-      ["07", "쿠", "Coup", [20.0, 27.0, 6.0],
+      ["07", "쿠", "Coup", [11.0, 15.0, 3.0],
         "단 2장의 뒷면 카드로 완벽한 거짓말과 심리전을 펼치는 10분 블러핑 명작", ["파티", "추리·심리"],
         "어디서든 가능 (카페, 펍, 여행, 대기 시간)", "약 10~15분", "지원 2~6인 / 추천 4~6인", "5인 베스트", "입문 / 심리전 (초보자 3분 설명)",
         7.0, 1.40, [["best", "5인 베스트"], ["rec", "4·6인 추천"], ["notrec", "2인 비추천 (다인원 블러핑과 의심이 핵심)"]],
@@ -1012,7 +1009,7 @@
         ["단 15장의 카드와 코인만으로 10분 만에 폭발적인 심리전과 웃음을 만들어내는 압도적 가성비·휴대성", "사회자가 필요 없고 탈락하더라도 게임이 금방 끝나 다음 판에 바로 합류할 수 있음", "상대의 습관과 표정을 읽으며 블러핑을 찌르는 쾌감이 보드게임 중 손에 꼽힐 정도로 강렬함"],
         ["거짓말을 전혀 못 하거나 블러핑에 극심한 스트레스를 받는 성향의 플레이어에게는 호불호가 갈림", "초반 몇 판 동안은 5가지 캐릭터 능력과 방어(블록) 관계를 참조표로 확인해야 함"]
       ],
-      ["08", "코지 스티커빌", "Cozy Stickerville", [20.0, 27.0, 6.0],
+      ["08", "코지 스티커빌", "Cozy Stickerville", [22.5, 30.0, 5.3],
         "아기자기한 스티커를 직접 붙이며 나만의 평화로운 마을을 꾸미는 힐링 협력 게임", ["협력", "테마·모험"],
         "가정, 커플·가족 테이블", "약 30~45분", "지원 1~4인 / 추천 1~2인", "2인 베스트", "입문 / 힐링 (초보자 5분 설명)",
         7.4, 1.50, [["best", "2인 베스트"], ["rec", "1인 솔로·3인 추천"], ["notrec", "4인 보통 (소규모 힐링 소통에 최적화)"]],
@@ -1023,7 +1020,7 @@
         ["승패 경쟁 스트레스 없이 동화 같은 아트워크와 스티커 붙이기 손맛으로 편안한 힐링을 선사함", "우리 손으로 직접 꾸민 마을 지도라는 결과물이 남아 추억을 남기기에 좋음", "커플이나 부모·자녀 등 2인이 도란도란 이야기 나누며 즐기기에 더없이 따뜻한 분위기"],
         ["스티커를 직접 붙이는 방식이라 치열한 두뇌 싸움이나 리플레이 횟수를 중시하는 게이머에겐 맞지 않음", "규칙 난이도가 매우 순한 편이라 전략 게이머에게는 다소 단조롭게 느껴질 수 있음"]
       ],
-      ["09", "차가운 그녀가 눈을 뜨기 전에", "Before She Wakes Up", [20.0, 27.0, 6.0],
+      ["09", "차가운 그녀가 눈을 뜨기 전에", "Before She Wakes Up", [10.0, 15.2, 3.2],
         "잠든 소녀의 꿈속 기억 조각을 대화로 맞춰 깨우는 감성 협력 추리 카드게임", ["파티", "추리·심리"],
         "카페, 조용한 거실, 소모임", "약 20~30분", "지원 2~5인 / 추천 3~4인", "4인 베스트", "입문 / 스토리 추리 (초보자 5분 설명)",
         7.0, 1.45, [["best", "4인 베스트"], ["rec", "3·5인 추천"], ["notrec", "2인 보통 (다양한 해석과 대화가 오갈 때 매력적)"]],
@@ -1034,7 +1031,7 @@
         ["서정적인 일러스트와 제목이 주는 감성적인 몰입감이 뛰어나 분위기를 부드럽게 만들어 줌", "누군가를 이겨야 하는 경쟁이 아니라 다 같이 머리를 맞대고 답을 찾아가는 협력의 즐거움이 큼", "처음 만난 사람들끼리도 서로의 연상 방식을 보며 자연스럽게 대화가 트임"],
         ["직관적인 숫자 계산보다 감성적 연상과 눈치가 중요해 취향에 따라 모호하게 느껴질 수 있음", "시끄러운 펍보다는 차분하게 서로의 목소리에 집중할 수 있는 공간에서 제맛이 남"]
       ],
-      ["10", "12칩 트릭", "12 Chip Trick", [20.0, 27.0, 6.0],
+      ["10", "12칩 트릭", "12 Chip Trick", [13.6, 9.5, 3.0],
         "카드 대신 1~12 숫자 포커 칩을 뽑아 블랙잭처럼 21점을 노리는 트릭테이킹", ["파티", "트릭테이킹"],
         "카페, 펍, 여행지 (어디서든 OK)", "약 15~20분", "지원 2~4인 / 추천 3~4인", "3인 베스트", "입문 / 전략 라이트 (초보자 4분 설명)",
         7.4, 1.56, [["best", "3인 베스트"], ["rec", "4인 추천"], ["notrec", "2인 보통 (3~4인이 가장 쫄깃한 칩 계산)"]],
@@ -1045,7 +1042,7 @@
         ["카지노 포커 칩의 묵직한 질감과 부딪히는 소리 덕분에 컴포넌트 손맛이 압도적으로 뛰어남", "트릭테이킹 입문자도 '21점 넘으면 탈락'이라는 직관적 목표 덕분에 룰을 단번에 이해함", "주머니에 쏙 들어가는 휴대성과 15분 내외의 짧은 타임으로 언제 꺼내도 환영받음"],
         ["칩 개수가 12개뿐이라 라운드 후반에는 상대의 남은 패가 어느 정도 읽혀 계산 싸움이 됨", "인원이 2~4인으로 제한되어 5인 이상 다인원 파티에는 사용할 수 없음"]
       ],
-      ["11", "17 다이스 뱃", "17 Dice Bet", [20.0, 27.0, 6.0],
+      ["11", "17 다이스 뱃", "17 Dice Bet", [14.5, 20.5, 4.5],
         "주사위 합계 17의 벽을 넘기 전까지 베팅을 이어가는 짜릿한 다이스 치킨게임", ["파티", "추리·심리", "도박·베팅"],
         "펍, 홈파티, 가벼운 모임", "약 15~20분", "지원 2~6인 / 추천 4~6인", "5인 베스트", "입문 / 파티 (초보자 2분 설명)",
         6.8, 1.15, [["best", "5인 베스트"], ["rec", "4·6인 추천"], ["notrec", "2인 보통 (여럿이 함께 베팅하고 환호할 때 재밌음)"]],
@@ -1350,26 +1347,23 @@
     }
 
     /* =====================================================================
-       [4. 초경량 썸네일 리사이저(wsrv.nl) + 5G 안전 큐 로더]
+       [4. GitHub Pages 직접 고속 이미지 로더 + 메모리 캐시 + 뷰포트 우선 큐]
        ===================================================================== */
-    const SITE_ORIGIN_BASE = (() => {
-      if (window.location.hostname.endsWith(".github.io")) {
-        const seg = window.location.pathname.split("/").filter(Boolean)[0];
-        return `${window.location.origin}${seg ? `/${seg}` : ""}`;
-      }
-      return "https://rujae12.github.io/boardgame-shelf";
-    })();
+    const CACHE_KEY = "bg_shelf_tree_v4";
+    const resolvedAssetCache = new Map(); // key: "icons:01" -> url | null
+    const encodeRelPath = (p) => p.split("/").map(encodeURIComponent).join("/");
 
-    const CACHE_KEY = "bg_shelf_tree_v3";
     const parseTreeFiles = (files) => {
       const map = { icons: new Map(), spines: new Map() };
       for (const path of files) {
-        const m = String(path).match(/^(icons|spines)\/(\d+)[^/]*\.(png|jpe?g|webp|gif|heic)$/i);
-        if (m) {
-          const folder = m[1].toLowerCase();
-          const id = m[2].padStart(2, "0");
-          if (!map[folder].has(id)) map[folder].set(id, path);
-        }
+        const m = String(path).match(/^(icons|spines)\/([^/]+)\.(png|jpe?g|webp|gif)$/i);
+        if (!m) continue;
+        const folder = m[1].toLowerCase();
+        const stem = m[2];
+        const numMatch = stem.match(/^(\d+)/) || stem.match(/(\d+)/);
+        if (!numMatch) continue;
+        const id = numMatch[1].padStart(2, "0");
+        if (!map[folder].has(id)) map[folder].set(id, encodeRelPath(path));
       }
       return map;
     };
@@ -1380,7 +1374,7 @@
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.files) && (Date.now() - parsed.ts < 3600000)) {
+          if (parsed && Array.isArray(parsed.files) && parsed.files.length > 0 && (Date.now() - parsed.ts < 1800000)) {
             cachedMap = parseTreeFiles(parsed.files);
           }
         }
@@ -1391,59 +1385,96 @@
         .then((data) => {
           if (!data || !Array.isArray(data.tree)) return cachedMap;
           const files = data.tree.filter((i) => i.type === "blob" && /^(icons|spines)\//i.test(i.path)).map((i) => i.path);
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), files })); } catch (_) {}
-          return parseTreeFiles(files);
+          if (files.length > 0) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), files })); } catch (_) {}
+            return parseTreeFiles(files);
+          }
+          return cachedMap;
         })
         .catch(() => cachedMap);
 
       return cachedMap ? Promise.resolve(cachedMap) : netPromise;
     })();
 
-    // 동시 4개까지만 이미지를 디코딩·다운로드하도록 제한해 아이폰 렉 방지
     const loadQueue = [];
     let activeLoads = 0;
-    function enqueueImageTask(fn) {
-      loadQueue.push(fn);
+    let loadEpoch = 0;
+    let shelfObserver = null;
+
+    function resetShelfLoading() {
+      loadEpoch += 1;
+      loadQueue.length = 0;
+      if (shelfObserver) {
+        shelfObserver.disconnect();
+        shelfObserver = null;
+      }
+    }
+
+    function enqueueImageTask(epoch, priority, fn) {
+      const item = { epoch, fn };
+      if (priority) loadQueue.unshift(item);
+      else loadQueue.push(item);
       pumpImageQueue();
     }
+
     function pumpImageQueue() {
-      while (activeLoads < 4 && loadQueue.length > 0) {
-        const task = loadQueue.shift();
+      while (activeLoads < 6 && loadQueue.length > 0) {
+        const item = loadQueue.shift();
+        if (item.epoch !== 0 && item.epoch !== loadEpoch) continue;
         activeLoads += 1;
-        task(() => {
+        item.fn(() => {
           activeLoads = Math.max(0, activeLoads - 1);
           pumpImageQueue();
         });
       }
     }
 
-    function makeThumbCandidates(rawRelPath, targetWidth) {
-      const encodedRel = rawRelPath.split("/").map(encodeURIComponent).join("/");
-      const fullUrl = `${SITE_ORIGIN_BASE}/${encodedRel}`;
-      const proxyUrl = `https://wsrv.nl/?url=${encodeURIComponent(fullUrl)}&w=${targetWidth}&q=80&output=webp`;
-      return [proxyUrl, encodedRel];
+    function mountImage(url, alt, className, onSuccess) {
+      const img = document.createElement("img");
+      img.className = className;
+      img.alt = alt;
+      img.decoding = "async";
+      img.src = url;
+      onSuccess(img);
     }
 
-    function tryLoadAsset(folder, gameId, alt, className, targetWidth, onSuccess) {
+    function tryLoadAsset(folder, gameId, alt, className, options, onSuccess) {
+      const { epoch = 0, priority = false } = options || {};
+      const cacheKey = `${folder}:${gameId}`;
+
+      if (resolvedAssetCache.has(cacheKey)) {
+        const cachedUrl = resolvedAssetCache.get(cacheKey);
+        if (cachedUrl) mountImage(cachedUrl, alt, className, onSuccess);
+        return;
+      }
+
       REPO_TREE_PROMISE.then((treeMap) => {
+        if (epoch !== 0 && epoch !== loadEpoch) return;
+
+        if (resolvedAssetCache.has(cacheKey)) {
+          const cachedUrl = resolvedAssetCache.get(cacheKey);
+          if (cachedUrl) mountImage(cachedUrl, alt, className, onSuccess);
+          return;
+        }
+
         const candidates = [];
         if (treeMap) {
           const exactPath = treeMap[folder]?.get(gameId);
-          if (!exactPath) return;
-          candidates.push(...makeThumbCandidates(exactPath, targetWidth));
+          if (!exactPath) {
+            resolvedAssetCache.set(cacheKey, null);
+            return;
+          }
+          candidates.push(exactPath);
         } else {
-          // 5G IP 제한으로 API가 막힌 경우: 1.PNG / 1.JPEG / 1.jpeg / 1.jpg 등 우선 탐색
           const numId = String(Number(gameId));
           const names = numId !== gameId ? [numId, gameId] : [gameId];
-          const exts = ["PNG", "JPEG", "jpeg", "jpg", "png"];
+          const exts = ["jpg", "PNG", "JPEG", "jpeg", "png", "JPG", "webp"];
           for (const n of names) {
-            for (const ext of exts) {
-              candidates.push(...makeThumbCandidates(`${folder}/${n}.${ext}`, targetWidth));
-            }
+            for (const ext of exts) candidates.push(`${folder}/${n}.${ext}`);
           }
         }
 
-        enqueueImageTask((done) => {
+        enqueueImageTask(epoch, priority, (done) => {
           let idx = 0;
           let settled = false;
           const finish = () => { if (!settled) { settled = true; done(); } };
@@ -1451,21 +1482,29 @@
           img.className = className;
           img.alt = alt;
           img.decoding = "async";
-          img.onload = () => { finish(); onSuccess(img); };
+          img.onload = () => {
+            resolvedAssetCache.set(cacheKey, candidates[idx]);
+            finish();
+            if (epoch === 0 || epoch === loadEpoch) onSuccess(img);
+          };
           img.onerror = () => {
             idx += 1;
-            if (idx < candidates.length) img.src = candidates[idx];
-            else finish();
+            if ((epoch === 0 || epoch === loadEpoch) && idx < candidates.length) {
+              img.src = candidates[idx];
+            } else {
+              if (idx >= candidates.length) resolvedAssetCache.set(cacheKey, null);
+              finish();
+            }
           };
           img.src = candidates[0];
         });
       });
     }
 
-    function loadGameThumb(container, game, isModal) {
+    function loadGameThumb(container, game, isModal, options) {
       const primary = getGenreMeta(game.genres[0]);
       container.innerHTML = `<div class="art-thumb${isModal ? " is-modal" : ""}" style="background:${primary.tint}; color:${primary.accent};">${primary.iconSvg}<span>${esc(primary.label)}</span></div>`;
-      tryLoadAsset("icons", game.id, `${game.ko} (${game.en}) 박스 아트`, "art-photo", isModal ? 480 : 300, (img) => {
+      tryLoadAsset("icons", game.id, `${game.ko} (${game.en}) 박스 아트`, "art-photo", options, (img) => {
         container.innerHTML = "";
         container.appendChild(img);
       });
@@ -1536,7 +1575,7 @@
     /* =====================================================================
        [6. 표지 카드 & 책등 컴포넌트 + 다크 월넛 선반 렌더링]
        ===================================================================== */
-    function createShelfItem(game, mode, maxInnerW) {
+    function createShelfItem(game, mode, maxInnerW, epoch, pendingLoaders) {
       const el = document.createElement("article");
       const { w, h } = getBoxPxSize(game, mode, maxInnerW);
       el.tabIndex = 0;
@@ -1549,21 +1588,37 @@
         el.setAttribute("aria-label", `${game.ko} (${game.en}) 책등 선택 · 상세 정보 열기`);
         el.style.cssText = `--spine-w:${w}px; --spine-h:${h}px; --spine-accent:${primary.accent}; --spine-tint:${primary.tint};`;
         el.innerHTML = `<span class="spine-num">${esc(game.id)}</span><div class="spine-title-wrap"><span class="spine-ko">${esc(game.ko)}</span></div><span class="spine-dot" aria-hidden="true"></span>`;
-        tryLoadAsset("spines", game.id, `${game.ko} 책등`, "spine-photo", 140, (img) => {
+
+        const triggerLoad = () => tryLoadAsset("spines", game.id, `${game.ko} 책등`, "spine-photo", { epoch }, (img) => {
           el.classList.add("has-spine-img");
           el.insertBefore(img, el.firstChild);
         });
+        if (resolvedAssetCache.has(`spines:${game.id}`)) triggerLoad();
+        else pendingLoaders.set(el, triggerLoad);
       } else {
         el.className = `game-card${w <= 76 ? " is-micro" : w <= 116 ? " is-compact" : ""}`;
         el.setAttribute("aria-label", `${game.ko} (${game.en}) 상세 정보 열기`);
         el.style.cssText = `--cover-w:${w}px; --cover-h:${h}px;`;
         el.innerHTML = `<div class="card-thumb-wrap"><span class="card-num-badge">${esc(game.id)}</span><div class="card-thumb-slot"></div><div class="card-hover-overlay"><h3 class="card-overlay-ko font-editorial">${esc(game.ko)}</h3><p class="card-overlay-tagline">${esc(game.tagline)}</p></div></div>`;
-        loadGameThumb(el.querySelector(".card-thumb-slot"), game, false);
+
+        const slot = el.querySelector(".card-thumb-slot");
+        const primary = getGenreMeta(game.genres[0]);
+        slot.innerHTML = `<div class="art-thumb" style="background:${primary.tint}; color:${primary.accent};">${primary.iconSvg}<span>${esc(primary.label)}</span></div>`;
+
+        const triggerLoad = () => tryLoadAsset("icons", game.id, `${game.ko} (${game.en}) 박스 아트`, "art-photo", { epoch }, (img) => {
+          slot.innerHTML = "";
+          slot.appendChild(img);
+        });
+        if (resolvedAssetCache.has(`icons:${game.id}`)) triggerLoad();
+        else pendingLoaders.set(el, triggerLoad);
       }
       return el;
     }
 
     function renderBookshelf(visible) {
+      resetShelfLoading();
+      const epoch = loadEpoch;
+
       const isFiltered = state.player !== "all" || Boolean(state.genre) || Boolean(state.search.trim());
       $("headerCountText").textContent = `책장 표시 ${visible.length} / 전체 ${GAMES.length}종`;
       $("headerResetBtn").classList.toggle("hidden", !isFiltered);
@@ -1583,6 +1638,7 @@
       }
 
       const frag = document.createDocumentFragment();
+      const pendingLoaders = new Map();
       const innerWidth = Math.max(260, interior.clientWidth - 36);
       const isSpine = state.viewMode === "spine";
       const vw = window.innerWidth;
@@ -1595,7 +1651,7 @@
         tier.className = "shelf-tier";
         const row = document.createElement("div");
         row.className = isSpine ? "spine-row" : "shelf-row-grid";
-        items.forEach((g) => row.appendChild(createShelfItem(g, state.viewMode, innerWidth)));
+        items.forEach((g) => row.appendChild(createShelfItem(g, state.viewMode, innerWidth, epoch, pendingLoaders)));
         const plank = document.createElement("div");
         plank.className = "shelf-plank";
         plank.setAttribute("aria-hidden", "true");
@@ -1617,6 +1673,25 @@
       });
       if (currentItems.length > 0) flushTier(currentItems);
       interior.appendChild(frag);
+
+      if (pendingLoaders.size > 0) {
+        if ("IntersectionObserver" in window) {
+          shelfObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const loader = pendingLoaders.get(entry.target);
+              if (loader) {
+                pendingLoaders.delete(entry.target);
+                obs.unobserve(entry.target);
+                loader();
+              }
+            });
+          }, { rootMargin: "320px 0px" });
+          pendingLoaders.forEach((_, el) => shelfObserver.observe(el));
+        } else {
+          pendingLoaders.forEach((loader) => loader());
+        }
+      }
     }
 
     function renderAll() {
@@ -1659,7 +1734,7 @@
       const targetW = Math.round(Math.min(250, Math.max(96, targetH * ratio)));
       artEl.style.width = `${targetW}px`;
       artEl.style.height = `${Math.round(targetW / ratio)}px`;
-      loadGameThumb(artEl, game, true);
+      loadGameThumb(artEl, game, true, { epoch: 0, priority: true });
       $("modalKoTitle").textContent = game.ko;
       $("modalTagline").textContent = game.tagline;
       $("modalGenres").innerHTML = game.genres.map((g) => `<span class="modal-genre-pill">${esc(g)}</span>`).join("");
@@ -1745,7 +1820,12 @@
        [8. 이벤트 위임 & 모바일 터치 프레스 스캔 초기화]
        ===================================================================== */
     function initEvents() {
-      $("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderAll(); });
+      let searchTimer = null;
+      $("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderAll, 80);
+      });
       $("searchClearBtn").addEventListener("click", () => { state.search = ""; $("searchInput").value = ""; $("searchInput").focus(); renderAll(); });
       $("headerResetBtn").addEventListener("click", resetFilters);
       $("expandToggleBtn").addEventListener("click", () => {
