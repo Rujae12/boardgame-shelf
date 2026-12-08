@@ -20,9 +20,9 @@
 
       --card-bg: #FFFDF9; --subtle-bg: #F4EDE2; --border-light: #E6DAC8;
       --ink-primary: #2C221E; --ink-body: #3D312B; --ink-muted: #6E5D52; --ink-stone: #8B7B6F;
-      --shadow-card: 0 8px 18px -6px rgba(14, 8, 4, 0.56), 0 2px 5px -1px rgba(14, 8, 4, 0.34);
-      --shadow-card-hover: 0 18px 30px -8px rgba(10, 5, 2, 0.74), 0 6px 12px -2px rgba(10, 5, 2, 0.42);
-      --shadow-modal: 0 32px 72px -16px rgba(24, 16, 11, 0.55);
+      --shadow-card: 0 4px 10px -2px rgba(14, 8, 4, 0.44);
+      --shadow-card-hover: 0 12px 22px -4px rgba(10, 5, 2, 0.65);
+      --shadow-modal: 0 24px 56px -12px rgba(24, 16, 11, 0.5);
 
       --accent-terracotta: #C25E3A; --accent-amber: #D99B26; --accent-sage: #5E806A;
       --accent-rose: #A94742; --accent-indigo: #4B5B7C;
@@ -222,7 +222,7 @@
     /* 다크 월넛 원목 책장 */
     .bookshelf-cabinet {
       position: relative; border-radius: 14px 14px 10px 10px; background: var(--walnut-dark);
-      box-shadow: 0 26px 48px -18px rgba(42, 26, 17, 0.36), 0 10px 22px -10px rgba(42, 26, 17, 0.24), 0 0 0 1px rgba(42, 26, 17, 0.24);
+      box-shadow: 0 18px 36px -14px rgba(42, 26, 17, 0.34), 0 0 0 1px rgba(42, 26, 17, 0.24);
     }
     .bookshelf-crown {
       position: relative; display: flex; align-items: center; justify-content: center;
@@ -311,7 +311,8 @@
       background: var(--card-bg); border: 1px solid rgba(255, 249, 238, 0.94); border-bottom: none; border-radius: 10px 10px 3px 3px;
       overflow: hidden; display: block; cursor: pointer; box-shadow: var(--shadow-card);
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+      contain: layout paint;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .game-card:hover, .game-card.is-touch-preview {
       transform: translateY(-6px); border-color: rgba(212, 167, 92, 0.96); box-shadow: var(--shadow-card-hover); z-index: 4; outline: none;
@@ -361,10 +362,11 @@
       position: relative; width: var(--spine-w, 34px); height: var(--spine-h, 178px); border-radius: 6px 6px 2px 2px;
       background: linear-gradient(180deg, var(--spine-tint, #F9ECE7) 0%, #FFFDF9 26%, #F7EFE4 100%);
       border: 1px solid rgba(255, 249, 238, 0.88); border-bottom: none;
-      box-shadow: -2px 0 6px rgba(10, 5, 2, 0.42), 2px 4px 10px rgba(10, 5, 2, 0.54);
+      box-shadow: 2px 3px 8px rgba(10, 5, 2, 0.46);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7px 3px 8px;
       cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      contain: layout paint;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .game-spine::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--spine-accent, var(--accent-terracotta)); z-index: 2; }
     .game-spine:hover, .game-spine.is-touch-preview {
@@ -412,8 +414,8 @@
     /* 상세 팝업 모달 */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
-      background: rgba(24, 16, 11, 0.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+      background: rgba(24, 16, 11, 0.68);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .modal-dialog {
@@ -982,9 +984,7 @@
     ];
 
     /* =====================================================================
-       [2. 보유 보드게임 28종 전체 데이터 (튜플 압축 → 초기화 시 표준 객체 복원)]
-       포맷: [id, ko, en, box[W,H,D], tagline, genres, place, time, players, best, level,
-             rating, weight, rec, steps, mechSummary, summary, theme, pros, cons, expansions]
+       [2. 보유 보드게임 28종 전체 데이터]
        ===================================================================== */
     const GAME_ROWS = [
       ["01", "플립 7: 매운맛", "Flip 7: With A Vengeance", [9.5, 14.5, 2.2],
@@ -1313,7 +1313,6 @@
       return nums;
     };
 
-    /* 게임별 점수 계산기 · 동반 웹앱 · BGG 링크 (검증된 URL만 직행, 나머지는 안전 검색 연결) */
     const BGG_DIRECT_URLS = {
       "01": "https://boardgamegeek.com/boardgame/463441/flip-7-with-a-vengeance",
       "04": "https://boardgamegeek.com/boardgame/444648/tornado-splash",
@@ -1404,25 +1403,60 @@
     }
 
     /* =====================================================================
-       [4. 표지(icons/) & 책등(spines/) 통합 이미지 로더]
+       [4. 표지(icons/) & 책등(spines/) GitHub 트리 자동 매칭 + 0-404 최적화 로더]
        ===================================================================== */
+    const REPO_TREE_PROMISE = (() => {
+      const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
+      const pathSeg = window.location.pathname.split("/").filter(Boolean)[0];
+      const owner = hostMatch ? hostMatch[1] : "Rujae12";
+      const repo = (hostMatch && pathSeg) ? pathSeg : "boardgame-shelf";
+      return fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.tree)) return null;
+          const map = { icons: new Map(), spines: new Map() };
+          for (const item of data.tree) {
+            if (item.type !== "blob") continue;
+            const m = item.path.match(/^(icons|spines)\/(\d+)[^/]*\.(png|jpe?g|webp|gif)$/i);
+            if (m) {
+              const folder = m[1].toLowerCase();
+              const id = m[2].padStart(2, "0");
+              if (!map[folder].has(id)) {
+                map[folder].set(id, item.path.split("/").map(encodeURIComponent).join("/"));
+              }
+            }
+          }
+          return map;
+        })
+        .catch(() => null);
+    })();
+
     function tryLoadAsset(folder, gameId, alt, className, eager, onSuccess) {
-      const numId = String(Number(gameId));
-      const names = numId !== gameId ? [gameId, numId] : [gameId];
-      const exts = ["png", "PNG", "jpg", "JPG", "jpeg", "JPEG", "webp", "WEBP"];
-      const candidates = [];
-      for (const n of names) {
-        for (const ext of exts) candidates.push(`${folder}/${n}.${ext}`);
-      }
-      let idx = 0;
-      const img = document.createElement("img");
-      img.className = className;
-      img.alt = alt;
-      if (!eager) img.loading = "lazy";
-      img.decoding = "async";
-      img.onload = () => onSuccess(img);
-      img.onerror = () => { if (++idx < candidates.length) img.src = candidates[idx]; };
-      img.src = candidates[0];
+      REPO_TREE_PROMISE.then((treeMap) => {
+        const candidates = [];
+        if (treeMap) {
+          const exactPath = treeMap[folder]?.get(gameId);
+          if (!exactPath) return; // 트리에 없는 파일은 불필요한 404 재시도를 생략해 렉 원천 차단
+          candidates.push(exactPath);
+        } else {
+          // 오프라인·로컬 환경 폴백: 가장 흔한 확장자만 최소 탐색
+          const numId = String(Number(gameId));
+          const names = numId !== gameId ? [numId, gameId] : [gameId];
+          for (const n of names) {
+            candidates.push(`${folder}/${n}.jpg`, `${folder}/${n}.png`, `${folder}/${n}.PNG`, `${folder}/${n}.JPEG`);
+          }
+        }
+
+        let idx = 0;
+        const img = document.createElement("img");
+        img.className = className;
+        img.alt = alt;
+        if (!eager) img.loading = "lazy";
+        img.decoding = "async";
+        img.onload = () => onSuccess(img);
+        img.onerror = () => { if (++idx < candidates.length) img.src = candidates[idx]; };
+        img.src = candidates[0];
+      });
     }
 
     function loadGameThumb(container, game, isModal) {
