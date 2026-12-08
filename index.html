@@ -4,25 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>내 방 책장 보드게임 컬렉션 · 웹 브로셔</title>
+  <link rel="preconnect" href="https://wsrv.nl" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
     :root {
       --room-bg: #F9F5EC; --room-grad-top: #FBF8F1; --room-grad-bottom: #F2EBE0;
-      --room-sunlight: rgba(255, 253, 247, 0.96); --room-surface: #FFFDF9;
-      --room-subtle: #F4EDE2; --room-border: #E5D9C7;
-      --room-shadow: 0 10px 28px -16px rgba(44, 34, 30, 0.14);
+      --room-surface: #FFFDF9; --room-subtle: #F4EDE2; --room-border: #E5D9C7;
+      --room-shadow: 0 8px 20px -12px rgba(44, 34, 30, 0.12);
 
       --walnut-deepest: #1F1510; --walnut-dark: #2B1E17; --walnut-mid: #3B281E;
-      --walnut-plank: #4F3527; --walnut-highlight: #704E3A; --walnut-back: #231711;
-      --shelf-led: rgba(255, 228, 184, 0.22);
+      --walnut-plank: #4F3527; --walnut-highlight: #704E3A; --walnut-back: #20150F;
       --brass-light: #EED093; --brass-mid: #D4A75C; --brass-dark: #9D7434;
 
       --card-bg: #FFFDF9; --subtle-bg: #F4EDE2; --border-light: #E6DAC8;
       --ink-primary: #2C221E; --ink-body: #3D312B; --ink-muted: #6E5D52; --ink-stone: #8B7B6F;
-      --shadow-card: 0 4px 10px -2px rgba(14, 8, 4, 0.44);
-      --shadow-card-hover: 0 12px 22px -4px rgba(10, 5, 2, 0.65);
-      --shadow-modal: 0 24px 56px -12px rgba(24, 16, 11, 0.5);
+      --shadow-card: 0 3px 8px rgba(14, 8, 4, 0.38);
+      --shadow-card-hover: 0 10px 18px rgba(10, 5, 2, 0.56);
+      --shadow-modal: 0 20px 44px -10px rgba(24, 16, 11, 0.48);
 
       --accent-terracotta: #C25E3A; --accent-amber: #D99B26; --accent-sage: #5E806A;
       --accent-rose: #A94742; --accent-indigo: #4B5B7C;
@@ -37,9 +36,7 @@
     body {
       margin: 0; min-height: 100vh; display: flex; flex-direction: column;
       background-color: var(--room-bg);
-      background-image:
-        radial-gradient(ellipse 90% 42% at 50% 0%, var(--room-sunlight) 0%, rgba(249, 245, 236, 0) 70%),
-        linear-gradient(180deg, var(--room-grad-top) 0%, var(--room-bg) 42%, var(--room-grad-bottom) 100%);
+      background-image: linear-gradient(180deg, var(--room-grad-top) 0%, var(--room-bg) 45%, var(--room-grad-bottom) 100%);
       color: var(--ink-body); font-family: var(--font-sans);
       word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -53,7 +50,7 @@
     /* 상단 헤더 */
     .room-header {
       padding: 24px 0 18px; border-bottom: 1px solid rgba(229, 217, 199, 0.85);
-      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(249, 245, 236, 0) 100%);
+      background: rgba(255, 253, 249, 0.65);
     }
     .room-header-inner { display: flex; flex-direction: column; gap: 14px; }
     .room-eyebrow {
@@ -68,7 +65,6 @@
     .count-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
       background: var(--room-surface); border: 1px solid var(--room-border);
-      box-shadow: 0 2px 8px -4px rgba(44, 34, 30, 0.12);
       font-size: 12px; font-weight: 700; color: var(--ink-primary); white-space: nowrap;
     }
     .count-pill svg { width: 14px; height: 14px; color: var(--accent-terracotta); flex-shrink: 0; }
@@ -76,7 +72,6 @@
       display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 999px;
       border: 1px solid rgba(194, 94, 58, 0.36); background: var(--tint-terracotta);
       color: var(--accent-terracotta); font-size: 11.5px; font-weight: 700; cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
     }
     .reset-btn:hover { background: var(--accent-terracotta); color: #fff; }
 
@@ -92,17 +87,14 @@
       width: 100%; padding: 11px 38px; border-radius: 13px;
       border: 1px solid var(--room-border); background: var(--room-bg);
       color: var(--ink-primary); font-size: 13px; outline: none;
-      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .search-input::placeholder { color: #9A8B7C; }
-    .search-input:focus { background: #fff; border-color: var(--accent-terracotta); box-shadow: 0 0 0 3px rgba(194, 94, 58, 0.12); }
+    .search-input:focus { background: #fff; border-color: var(--accent-terracotta); }
     .search-clear {
       position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
       width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent;
       color: var(--ink-muted); display: flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .search-clear:hover { background: var(--room-subtle); color: var(--ink-primary); }
 
     .filter-group + .filter-group { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--room-border); }
     .filter-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -119,9 +111,7 @@
       display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 999px;
       border: 1px solid var(--room-border); background: var(--room-bg); color: var(--ink-primary);
       font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .expand-toggle-btn:hover { border-color: var(--accent-terracotta); color: var(--accent-terracotta); }
     .expand-toggle-btn.is-expanded { background: var(--tint-terracotta); border-color: rgba(194, 94, 58, 0.4); color: var(--accent-terracotta); }
 
     .style-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -129,9 +119,7 @@
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 11px;
       border: 1px solid var(--room-border); background: var(--room-bg); color: var(--ink-muted);
       font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .style-tab-btn:hover { color: var(--ink-primary); border-color: rgba(194, 94, 58, 0.45); }
     .style-tab-btn.is-active { background: var(--ink-primary); border-color: var(--ink-primary); color: #FAF4EA; }
     .style-tab-count, .filter-chip .chip-count {
       font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
@@ -151,31 +139,23 @@
       display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 6px 11px;
       border-radius: 11px; border: 1px solid var(--room-border); background: var(--room-bg);
       color: var(--ink-primary); font-size: 12px; font-weight: 600; cursor: pointer; user-select: none;
-      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
-    .filter-chip:active { transform: scale(0.97); }
-    .filter-chip:hover { border-color: rgba(194, 94, 58, 0.55); }
     .filter-chip.is-player-active { background: var(--ink-primary); border-color: var(--ink-primary); color: #FAF4EA; }
     .filter-chip.is-genre-card { background: var(--room-surface); }
-    .filter-chip.is-genre-card:hover { background: var(--tint-terracotta); }
-    .filter-chip.is-genre-active {
-      background: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #fff;
-      box-shadow: 0 3px 10px -4px rgba(194, 94, 58, 0.52);
-    }
+    .filter-chip.is-genre-active { background: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #fff; }
     .filter-chip.is-genre-active .chip-count { background: rgba(255, 255, 255, 0.24); color: #fff; }
     .filter-chip.is-empty { opacity: 0.45; background: var(--room-bg); color: var(--ink-muted); }
-    .filter-chip.is-empty:hover { opacity: 0.9; }
 
     /* 장르 선택 시 움직이는 가이드 배너 */
     .banner-accordion {
       display: grid; grid-template-rows: 0fr; opacity: 0; margin-bottom: 0;
-      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.28s ease, opacity 0.2s ease, margin-bottom 0.28s ease;
     }
     .banner-accordion.is-open { grid-template-rows: 1fr; opacity: 1; margin-bottom: 22px; }
     .banner-accordion > div { overflow: hidden; }
     .genre-banner {
       position: relative; background: var(--room-surface); border: 1px solid rgba(194, 94, 58, 0.38);
-      border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px -12px rgba(44, 34, 30, 0.14);
+      border-radius: 20px; overflow: hidden; box-shadow: var(--room-shadow);
     }
     .genre-banner::before {
       content: ""; position: absolute; inset: 0 auto 0 0; width: 5px;
@@ -197,9 +177,7 @@
       display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
       border: 1px solid var(--room-border); background: var(--room-subtle); color: var(--ink-muted);
       font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .genre-close-btn:hover { background: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #fff; }
     .genre-banner-desc { font-size: 13px; line-height: 1.68; color: var(--ink-body); }
 
     /* 책장 상단 진열 뷰 & 정렬 컨트롤 바 */
@@ -207,80 +185,63 @@
     .segmented-pill {
       display: inline-flex; align-items: center; gap: 3px; padding: 4px;
       border-radius: 13px; background: var(--room-surface); border: 1px solid var(--room-border);
-      box-shadow: 0 2px 8px -4px rgba(44, 34, 30, 0.12);
     }
     .seg-btn {
       display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
       border-radius: 9px; border: none; background: transparent;
-      color: var(--ink-muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
-      white-space: nowrap; transition: background-color 0.16s ease, color 0.16s ease;
+      color: var(--ink-muted); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .seg-btn:hover { color: var(--ink-primary); }
     .seg-btn.is-active { background: var(--ink-primary); color: #FAF4EA; }
     .seg-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
-    /* 다크 월넛 원목 책장 */
+    /* 다크 월넛 원목 책장 (모바일 60fps 최적화 경량 레이어) */
     .bookshelf-cabinet {
       position: relative; border-radius: 14px 14px 10px 10px; background: var(--walnut-dark);
-      box-shadow: 0 18px 36px -14px rgba(42, 26, 17, 0.34), 0 0 0 1px rgba(42, 26, 17, 0.24);
+      box-shadow: 0 12px 24px -10px rgba(42, 26, 17, 0.32);
     }
     .bookshelf-crown {
       position: relative; display: flex; align-items: center; justify-content: center;
       padding: 13px 16px; border-radius: 14px 14px 0 0; z-index: 3;
-      background:
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 14px),
-        linear-gradient(180deg, var(--walnut-highlight) 0%, var(--walnut-plank) 28%, var(--walnut-mid) 74%, var(--walnut-dark) 100%);
+      background: linear-gradient(180deg, var(--walnut-highlight) 0%, var(--walnut-plank) 35%, var(--walnut-dark) 100%);
       border-bottom: 3px solid var(--walnut-deepest);
-      box-shadow: inset 0 2px 1px rgba(255, 232, 198, 0.22), 0 4px 10px rgba(14, 8, 4, 0.45);
     }
     .brass-plate {
       display: inline-flex; align-items: center; gap: 9px; padding: 4px 15px; border-radius: 4px;
       background: linear-gradient(180deg, var(--brass-light) 0%, var(--brass-mid) 52%, var(--brass-dark) 100%);
       color: #24160C; font-size: 10.5px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
-      box-shadow: inset 0 1px 0 rgba(255, 248, 226, 0.72), 0 2px 6px rgba(12, 6, 2, 0.55);
       border: 1px solid rgba(56, 35, 16, 0.55);
     }
-    .brass-rivet { width: 4px; height: 4px; border-radius: 50%; background: #4A3214; box-shadow: inset 0 1px 0 rgba(255, 235, 190, 0.5); flex-shrink: 0; }
+    .brass-rivet { width: 4px; height: 4px; border-radius: 50%; background: #4A3214; flex-shrink: 0; }
     .bookshelf-body { display: flex; align-items: stretch; background: var(--walnut-back); }
     .bookshelf-pillar {
       width: 10px; flex-shrink: 0;
-      background:
-        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 16px),
-        linear-gradient(90deg, var(--walnut-dark) 0%, var(--walnut-plank) 45%, var(--walnut-mid) 82%, var(--walnut-deepest) 100%);
-      box-shadow: inset -1px 0 0 rgba(255, 224, 178, 0.09);
+      background: linear-gradient(90deg, var(--walnut-dark) 0%, var(--walnut-plank) 50%, var(--walnut-deepest) 100%);
     }
     .bookshelf-pillar.is-right {
-      background:
-        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 16px),
-        linear-gradient(90deg, var(--walnut-deepest) 0%, var(--walnut-mid) 18%, var(--walnut-plank) 55%, var(--walnut-dark) 100%);
-      box-shadow: inset 1px 0 0 rgba(255, 224, 178, 0.09);
+      background: linear-gradient(90deg, var(--walnut-deepest) 0%, var(--walnut-plank) 50%, var(--walnut-dark) 100%);
     }
-    .bookshelf-interior { flex: 1; min-width: 0; background: var(--walnut-back); box-shadow: inset 10px 0 18px -10px rgba(0, 0, 0, 0.72), inset -10px 0 18px -10px rgba(0, 0, 0, 0.72); }
+    .bookshelf-interior { flex: 1; min-width: 0; background: var(--walnut-back); }
     .shelf-tier {
       position: relative;
-      background:
-        radial-gradient(ellipse 80% 44% at 50% 0%, var(--shelf-led) 0%, rgba(255, 228, 184, 0) 74%),
-        linear-gradient(180deg, #1A100A 0%, var(--walnut-back) 36%, #180E09 100%);
+      background: linear-gradient(180deg, #190F0A 0%, var(--walnut-back) 35%, #170D08 100%);
     }
     .shelf-tier::before {
-      content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 2px; pointer-events: none;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 228, 184, 0.44) 25%, rgba(255, 236, 200, 0.7) 50%, rgba(255, 228, 184, 0.44) 75%, transparent 100%);
+      content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 232, 192, 0.55) 50%, transparent 100%);
     }
     .shelf-row-grid { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 12px 10px; padding: 18px 10px 0; }
     .shelf-plank {
       position: relative; height: 15px; z-index: 2;
-      background: linear-gradient(180deg, var(--walnut-highlight) 0%, var(--walnut-plank) 28%, var(--walnut-mid) 72%, var(--walnut-dark) 100%);
-      border-top: 1px solid rgba(255, 224, 178, 0.24); border-bottom: 2px solid var(--walnut-deepest);
-      box-shadow: 0 9px 15px -3px rgba(0, 0, 0, 0.64), inset 0 2px 3px rgba(255, 232, 198, 0.14);
+      background: linear-gradient(180deg, var(--walnut-highlight) 0%, var(--walnut-plank) 32%, var(--walnut-dark) 100%);
+      border-top: 1px solid rgba(255, 224, 178, 0.22); border-bottom: 2px solid var(--walnut-deepest);
     }
     .bookshelf-plinth {
       height: 16px; border-radius: 0 0 10px 10px;
-      background: linear-gradient(180deg, var(--walnut-mid) 0%, var(--walnut-dark) 62%, var(--walnut-deepest) 100%);
-      border-top: 1px solid rgba(255, 224, 178, 0.12); box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, var(--walnut-mid) 0%, var(--walnut-deepest) 100%);
     }
     .bookshelf-floor-shadow {
-      width: 94%; height: 18px; margin: -4px auto 0; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(ellipse at center, rgba(42, 26, 17, 0.28) 0%, rgba(42, 26, 17, 0) 72%);
+      width: 94%; height: 14px; margin: -2px auto 0; border-radius: 50%; pointer-events: none;
+      background: rgba(42, 26, 17, 0.16);
     }
 
     /* 검색·필터 결과 없음 안내 카드 */
@@ -288,22 +249,18 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 42px 20px 44px; margin: 16px 14px 18px; border-radius: 16px;
       background: rgba(255, 249, 238, 0.055); border: 1px dashed rgba(212, 167, 92, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.08);
     }
     .shelf-empty-icon {
       width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
       margin-bottom: 12px; background: rgba(212, 167, 92, 0.14); border: 1px solid rgba(212, 167, 92, 0.36); color: var(--brass-light);
     }
-    .shelf-empty-title { font-size: 1.06rem; font-weight: 800; color: #FAF4EA; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .shelf-empty-title { font-size: 1.06rem; font-weight: 800; color: #FAF4EA; margin-bottom: 6px; }
     .shelf-empty-desc { max-width: 420px; font-size: 12.5px; line-height: 1.62; color: rgba(250, 244, 234, 0.72); margin-bottom: 18px; }
     .shelf-empty-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 999px;
       border: 1px solid rgba(255, 236, 200, 0.45); background: linear-gradient(180deg, var(--brass-light) 0%, var(--brass-mid) 100%);
-      color: #24160C; font-size: 12.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px -4px rgba(10, 5, 2, 0.65);
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      color: #24160C; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
-    .shelf-empty-btn:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 20px -4px rgba(10, 5, 2, 0.78); }
-    .shelf-empty-btn:active { transform: translateY(0) scale(0.98); }
 
     /* [표지 보기] 순수 박스 표지 카드 */
     .game-card {
@@ -311,14 +268,13 @@
       background: var(--card-bg); border: 1px solid rgba(255, 249, 238, 0.94); border-bottom: none; border-radius: 10px 10px 3px 3px;
       overflow: hidden; display: block; cursor: pointer; box-shadow: var(--shadow-card);
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-      contain: layout paint;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transform: translateZ(0);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .game-card:hover, .game-card.is-touch-preview {
-      transform: translateY(-6px); border-color: rgba(212, 167, 92, 0.96); box-shadow: var(--shadow-card-hover); z-index: 4; outline: none;
+      transform: translate3d(0, -6px, 0); border-color: rgba(212, 167, 92, 0.96); box-shadow: var(--shadow-card-hover); z-index: 4; outline: none;
     }
     .game-card:focus-visible { outline: 2px solid var(--brass-mid); outline-offset: 2px; }
-    .game-card:active { transform: translateY(-3px) scale(0.985); }
     .card-thumb-wrap, .card-thumb-slot { position: relative; width: 100%; height: 100%; overflow: hidden; }
     .art-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
     .art-thumb { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 8px; text-align: center; }
@@ -331,17 +287,16 @@
     .card-num-badge {
       position: absolute; top: 7px; left: 7px; z-index: 2; padding: 2px 7px; border-radius: 999px;
       background: rgba(31, 21, 16, 0.86); color: #FAF4EA; font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     }
     .card-hover-overlay {
       position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px;
-      background: linear-gradient(180deg, rgba(20, 13, 9, 0.08) 0%, rgba(20, 13, 9, 0.62) 48%, rgba(20, 13, 9, 0.94) 100%);
-      opacity: 0; transform: translateY(4px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none;
+      background: linear-gradient(180deg, rgba(20, 13, 9, 0.08) 0%, rgba(20, 13, 9, 0.68) 48%, rgba(20, 13, 9, 0.95) 100%);
+      opacity: 0; transition: opacity 0.16s ease; pointer-events: none;
     }
     .game-card:hover .card-hover-overlay,
-    .game-card.is-touch-preview .card-hover-overlay { opacity: 1; transform: translateY(0); }
+    .game-card.is-touch-preview .card-hover-overlay { opacity: 1; }
     .card-overlay-ko {
-      font-size: 12.5px; font-weight: 900; line-height: 1.28; color: #FAF4EA; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      font-size: 12.5px; font-weight: 900; line-height: 1.28; color: #FAF4EA;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .card-overlay-tagline {
@@ -362,19 +317,18 @@
       position: relative; width: var(--spine-w, 34px); height: var(--spine-h, 178px); border-radius: 6px 6px 2px 2px;
       background: linear-gradient(180deg, var(--spine-tint, #F9ECE7) 0%, #FFFDF9 26%, #F7EFE4 100%);
       border: 1px solid rgba(255, 249, 238, 0.88); border-bottom: none;
-      box-shadow: 2px 3px 8px rgba(10, 5, 2, 0.46);
+      box-shadow: 2px 2px 6px rgba(10, 5, 2, 0.42);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7px 3px 8px;
       cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden;
-      contain: layout paint;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transform: translateZ(0);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .game-spine::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--spine-accent, var(--accent-terracotta)); z-index: 2; }
     .game-spine:hover, .game-spine.is-touch-preview {
-      transform: translateY(-10px); border-color: rgba(212, 167, 92, 0.96);
-      box-shadow: 0 14px 24px -6px rgba(10, 5, 2, 0.78); z-index: 4; outline: none;
+      transform: translate3d(0, -10px, 0); border-color: rgba(212, 167, 92, 0.96);
+      box-shadow: 0 12px 20px rgba(10, 5, 2, 0.72); z-index: 4; outline: none;
     }
     .game-spine:focus-visible { outline: 2px solid var(--brass-mid); outline-offset: 2px; }
-    .game-spine:active { transform: translateY(-5px) scale(0.98); }
     .game-spine.is-ultra-thin .spine-num { font-size: 7.5px; padding: 1px 3px; }
     .game-spine.is-ultra-thin .spine-ko { font-size: 8.2px; letter-spacing: -0.03em; }
     .spine-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--spine-accent, var(--accent-terracotta)); flex-shrink: 0; }
@@ -392,16 +346,16 @@
 
     /* 모바일 터치 스캔 상단 플로팅 미리보기 배너 */
     .touch-scrub-hud {
-      position: fixed; left: 50%; top: 14px; z-index: 55; transform: translate(-50%, -16px);
+      position: fixed; left: 50%; top: 14px; z-index: 55; transform: translate3d(-50%, -16px, 0);
       width: min(92vw, 440px); padding: 12px 16px; border-radius: 16px;
       background: rgba(31, 21, 16, 0.96); border: 1px solid rgba(212, 167, 92, 0.65);
-      box-shadow: 0 18px 38px -10px rgba(10, 5, 2, 0.78); color: #FAF4EA;
-      opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 14px 28px rgba(10, 5, 2, 0.72); color: #FAF4EA;
+      opacity: 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.14s ease;
     }
-    .touch-scrub-hud.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .touch-scrub-hud.is-visible { opacity: 1; transform: translate3d(-50%, 0, 0); }
     @media (hover: none) {
       .game-card:hover .card-hover-overlay { opacity: 0 !important; }
-      .game-card.is-touch-preview .card-hover-overlay { opacity: 1 !important; transform: translateY(0); }
+      .game-card.is-touch-preview .card-hover-overlay { opacity: 1 !important; }
     }
     .touch-scrub-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
     .touch-scrub-num { padding: 1px 7px; border-radius: 999px; background: var(--accent-terracotta); color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; }
@@ -415,16 +369,16 @@
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
       background: rgba(24, 16, 11, 0.68);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
     }
     .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .modal-dialog {
       position: relative; width: 100%; max-width: 900px; max-height: 92dvh;
       background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 24px 24px 0 0;
       box-shadow: var(--shadow-modal); overflow: hidden; display: flex; flex-direction: column;
-      transform: translateY(20px) scale(0.985); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 18px, 0); transition: transform 0.24s ease;
     }
-    .modal-backdrop.is-open .modal-dialog { transform: translateY(0) scale(1); }
+    .modal-backdrop.is-open .modal-dialog { transform: translate3d(0, 0, 0); }
     .modal-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--border-light); background: var(--room-surface); flex-shrink: 0; }
     .modal-topbar-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .modal-id-badge { padding: 2px 9px; border-radius: 999px; background: var(--ink-primary); color: #FAF4EA; font-size: 11px; font-weight: 800; flex-shrink: 0; }
@@ -432,16 +386,15 @@
     .modal-close-btn {
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-light);
       background: var(--subtle-bg); color: var(--ink-primary); display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      cursor: pointer; flex-shrink: 0;
     }
-    .modal-close-btn:hover { background: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #fff; }
     .modal-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px 18px 28px; flex: 1; }
 
     .modal-hero { display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--border-light); }
     .modal-artwork {
       width: auto; max-width: 100%; height: 190px; max-height: 220px; align-self: center;
       border-radius: 14px; border: 1px solid var(--border-light); overflow: hidden; flex-shrink: 0;
-      box-shadow: 0 10px 24px -10px rgba(24, 16, 11, 0.28);
+      box-shadow: 0 8px 20px -8px rgba(24, 16, 11, 0.26);
     }
     .modal-ko-title { font-size: 1.52rem; font-weight: 900; line-height: 1.24; color: var(--ink-primary); }
     .modal-tagline { margin-top: 7px; font-size: 0.92rem; font-weight: 600; line-height: 1.56; color: var(--ink-muted); }
@@ -453,14 +406,8 @@
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 11px;
       background: var(--ink-primary); border: 1px solid var(--ink-primary); color: #FAF4EA;
       font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
-      box-shadow: 0 4px 10px -4px rgba(24, 16, 11, 0.42);
-      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-    .modal-tool-btn:hover { background: var(--accent-terracotta); border-color: var(--accent-terracotta); transform: translateY(-1px); }
-    .modal-tool-btn.is-secondary {
-      background: var(--subtle-bg); border-color: var(--border-light); color: var(--ink-primary); box-shadow: none;
-    }
-    .modal-tool-btn.is-secondary:hover { background: var(--tint-terracotta); border-color: rgba(194, 94, 58, 0.45); color: var(--accent-terracotta); }
+    .modal-tool-btn.is-secondary { background: var(--subtle-bg); border-color: var(--border-light); color: var(--ink-primary); }
     .modal-tool-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
     .modal-section { padding: 20px 0; border-bottom: 1px solid var(--border-light); }
@@ -497,7 +444,7 @@
     .bgg-weight-row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); margin-bottom: 6px; }
     .bgg-weight-row strong { color: var(--ink-primary); font-weight: 800; }
     .bgg-track { width: 100%; height: 7px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
-    .bgg-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-sage) 0%, var(--accent-amber) 55%, var(--accent-terracotta) 100%); transition: width 0.35s ease; }
+    .bgg-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-sage) 0%, var(--accent-amber) 55%, var(--accent-terracotta) 100%); }
     .bgg-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(230, 218, 200, 0.8); }
     .rec-chip { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.3; }
     .rec-chip.is-best { background: var(--accent-sage); color: #fff; }
@@ -1403,66 +1350,122 @@
     }
 
     /* =====================================================================
-       [4. 표지(icons/) & 책등(spines/) GitHub 트리 자동 매칭 + 0-404 최적화 로더]
+       [4. 초경량 썸네일 리사이저(wsrv.nl) + 5G 안전 큐 로더]
        ===================================================================== */
-    const REPO_TREE_PROMISE = (() => {
-      const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
-      const pathSeg = window.location.pathname.split("/").filter(Boolean)[0];
-      const owner = hostMatch ? hostMatch[1] : "Rujae12";
-      const repo = (hostMatch && pathSeg) ? pathSeg : "boardgame-shelf";
-      return fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || !Array.isArray(data.tree)) return null;
-          const map = { icons: new Map(), spines: new Map() };
-          for (const item of data.tree) {
-            if (item.type !== "blob") continue;
-            const m = item.path.match(/^(icons|spines)\/(\d+)[^/]*\.(png|jpe?g|webp|gif)$/i);
-            if (m) {
-              const folder = m[1].toLowerCase();
-              const id = m[2].padStart(2, "0");
-              if (!map[folder].has(id)) {
-                map[folder].set(id, item.path.split("/").map(encodeURIComponent).join("/"));
-              }
-            }
-          }
-          return map;
-        })
-        .catch(() => null);
+    const SITE_ORIGIN_BASE = (() => {
+      if (window.location.hostname.endsWith(".github.io")) {
+        const seg = window.location.pathname.split("/").filter(Boolean)[0];
+        return `${window.location.origin}${seg ? `/${seg}` : ""}`;
+      }
+      return "https://rujae12.github.io/boardgame-shelf";
     })();
 
-    function tryLoadAsset(folder, gameId, alt, className, eager, onSuccess) {
+    const CACHE_KEY = "bg_shelf_tree_v3";
+    const parseTreeFiles = (files) => {
+      const map = { icons: new Map(), spines: new Map() };
+      for (const path of files) {
+        const m = String(path).match(/^(icons|spines)\/(\d+)[^/]*\.(png|jpe?g|webp|gif|heic)$/i);
+        if (m) {
+          const folder = m[1].toLowerCase();
+          const id = m[2].padStart(2, "0");
+          if (!map[folder].has(id)) map[folder].set(id, path);
+        }
+      }
+      return map;
+    };
+
+    const REPO_TREE_PROMISE = (() => {
+      let cachedMap = null;
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.files) && (Date.now() - parsed.ts < 3600000)) {
+            cachedMap = parseTreeFiles(parsed.files);
+          }
+        }
+      } catch (_) {}
+
+      const netPromise = fetch("https://api.github.com/repos/Rujae12/boardgame-shelf/git/trees/main?recursive=1")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.tree)) return cachedMap;
+          const files = data.tree.filter((i) => i.type === "blob" && /^(icons|spines)\//i.test(i.path)).map((i) => i.path);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), files })); } catch (_) {}
+          return parseTreeFiles(files);
+        })
+        .catch(() => cachedMap);
+
+      return cachedMap ? Promise.resolve(cachedMap) : netPromise;
+    })();
+
+    // 동시 4개까지만 이미지를 디코딩·다운로드하도록 제한해 아이폰 렉 방지
+    const loadQueue = [];
+    let activeLoads = 0;
+    function enqueueImageTask(fn) {
+      loadQueue.push(fn);
+      pumpImageQueue();
+    }
+    function pumpImageQueue() {
+      while (activeLoads < 4 && loadQueue.length > 0) {
+        const task = loadQueue.shift();
+        activeLoads += 1;
+        task(() => {
+          activeLoads = Math.max(0, activeLoads - 1);
+          pumpImageQueue();
+        });
+      }
+    }
+
+    function makeThumbCandidates(rawRelPath, targetWidth) {
+      const encodedRel = rawRelPath.split("/").map(encodeURIComponent).join("/");
+      const fullUrl = `${SITE_ORIGIN_BASE}/${encodedRel}`;
+      const proxyUrl = `https://wsrv.nl/?url=${encodeURIComponent(fullUrl)}&w=${targetWidth}&q=80&output=webp`;
+      return [proxyUrl, encodedRel];
+    }
+
+    function tryLoadAsset(folder, gameId, alt, className, targetWidth, onSuccess) {
       REPO_TREE_PROMISE.then((treeMap) => {
         const candidates = [];
         if (treeMap) {
           const exactPath = treeMap[folder]?.get(gameId);
-          if (!exactPath) return; // 트리에 없는 파일은 불필요한 404 재시도를 생략해 렉 원천 차단
-          candidates.push(exactPath);
+          if (!exactPath) return;
+          candidates.push(...makeThumbCandidates(exactPath, targetWidth));
         } else {
-          // 오프라인·로컬 환경 폴백: 가장 흔한 확장자만 최소 탐색
+          // 5G IP 제한으로 API가 막힌 경우: 1.PNG / 1.JPEG / 1.jpeg / 1.jpg 등 우선 탐색
           const numId = String(Number(gameId));
           const names = numId !== gameId ? [numId, gameId] : [gameId];
+          const exts = ["PNG", "JPEG", "jpeg", "jpg", "png"];
           for (const n of names) {
-            candidates.push(`${folder}/${n}.jpg`, `${folder}/${n}.png`, `${folder}/${n}.PNG`, `${folder}/${n}.JPEG`);
+            for (const ext of exts) {
+              candidates.push(...makeThumbCandidates(`${folder}/${n}.${ext}`, targetWidth));
+            }
           }
         }
 
-        let idx = 0;
-        const img = document.createElement("img");
-        img.className = className;
-        img.alt = alt;
-        if (!eager) img.loading = "lazy";
-        img.decoding = "async";
-        img.onload = () => onSuccess(img);
-        img.onerror = () => { if (++idx < candidates.length) img.src = candidates[idx]; };
-        img.src = candidates[0];
+        enqueueImageTask((done) => {
+          let idx = 0;
+          let settled = false;
+          const finish = () => { if (!settled) { settled = true; done(); } };
+          const img = document.createElement("img");
+          img.className = className;
+          img.alt = alt;
+          img.decoding = "async";
+          img.onload = () => { finish(); onSuccess(img); };
+          img.onerror = () => {
+            idx += 1;
+            if (idx < candidates.length) img.src = candidates[idx];
+            else finish();
+          };
+          img.src = candidates[0];
+        });
       });
     }
 
     function loadGameThumb(container, game, isModal) {
       const primary = getGenreMeta(game.genres[0]);
       container.innerHTML = `<div class="art-thumb${isModal ? " is-modal" : ""}" style="background:${primary.tint}; color:${primary.accent};">${primary.iconSvg}<span>${esc(primary.label)}</span></div>`;
-      tryLoadAsset("icons", game.id, `${game.ko} (${game.en}) 박스 아트`, "art-photo", isModal, (img) => {
+      tryLoadAsset("icons", game.id, `${game.ko} (${game.en}) 박스 아트`, "art-photo", isModal ? 480 : 300, (img) => {
         container.innerHTML = "";
         container.appendChild(img);
       });
@@ -1546,7 +1549,7 @@
         el.setAttribute("aria-label", `${game.ko} (${game.en}) 책등 선택 · 상세 정보 열기`);
         el.style.cssText = `--spine-w:${w}px; --spine-h:${h}px; --spine-accent:${primary.accent}; --spine-tint:${primary.tint};`;
         el.innerHTML = `<span class="spine-num">${esc(game.id)}</span><div class="spine-title-wrap"><span class="spine-ko">${esc(game.ko)}</span></div><span class="spine-dot" aria-hidden="true"></span>`;
-        tryLoadAsset("spines", game.id, `${game.ko} 책등`, "spine-photo", false, (img) => {
+        tryLoadAsset("spines", game.id, `${game.ko} 책등`, "spine-photo", 140, (img) => {
           el.classList.add("has-spine-img");
           el.insertBefore(img, el.firstChild);
         });
